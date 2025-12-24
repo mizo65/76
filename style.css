@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #111;
+    padding: 20px;
+}
+
+/* الصفحة */
+.page {
+    width: 820px;
+    background: #fff;
+    margin: 20px auto;
+    padding: 25px;
+}
+
+/* الهيدر */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    width: 80px;
+}
+
+.invoice-title {
+    color: #6ac62e;
+    font-size: 36px;
+    margin: 0;
+}
+
+/* البيانات */
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.client {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* من */
+.from {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+/* الجدول — بدون أي خطوط */
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+.invoice-table,
+.invoice-table th,
+.invoice-table td,
+.invoice-table tr {
+    border: none !important;
+}
+
+/* الهيدر الأخضر */
+.invoice-table th {
+    background: #6ac62e;
+    color: #fff;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* الخلايا */
+.invoice-table td {
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* الملخص */
+.summary {
+    width: 320px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.summary div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+/* الصفحة الثانية */
+.total-label {
+    text-align: left;
+    font-weight: bold;
+}
+
+.total-value {
+    font-weight: bold;
+}
+
+/* الدفع والملاحظة */
+.payment {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.note {
+    margin-top: 30px;
+    color: #000000;
+    font-size: 14px;
+}
