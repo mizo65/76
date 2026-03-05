@@ -1,117 +1,173 @@
+:root {
+    --primary-color: #4e342e;
+    --secondary-color: #d7ccc8;
+    --accent-color: #6d4c41;
+    --bg-color: #efebe9;
+    --text-color: #3e2723;
+    --white: #ffffff;
+}
+
 * {
     box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background: #111;
-    padding: 20px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
 }
 
-/* الصفحة */
-.page {
-    width: 820px;
-    background: #fff;
-    margin: 20px auto;
-    padding: 25px;
+header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-/* الهيدر */
-.header {
+nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
 }
 
 .logo {
-    width: 80px;
-}
-
-.invoice-title {
-    color: #6ac62e;
-    font-size: 36px;
-    margin: 0;
-}
-
-/* البيانات */
-.info {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-.client {
+    font-size: 1.5rem;
     font-weight: bold;
-    font-size: 16px;
 }
 
-/* من */
-.from {
-    margin-top: 20px;
-    font-size: 14px;
+nav ul {
+    display: flex;
+    list-style: none;
 }
 
-/* الجدول — بدون أي خطوط */
-.invoice-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 25px;
+nav ul li {
+    margin-right: 1.5rem;
 }
 
-.invoice-table,
-.invoice-table th,
-.invoice-table td,
-.invoice-table tr {
-    border: none !important;
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
 }
 
-/* الهيدر الأخضر */
-.invoice-table th {
-    background: #6ac62e;
-    color: #fff;
-    padding: 10px;
-    font-size: 14px;
+nav ul li a:hover {
+    color: var(--secondary-color);
 }
 
-/* الخلايا */
-.invoice-table td {
-    padding: 10px;
+section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
     text-align: center;
-    font-size: 14px;
 }
 
-/* الملخص */
-.summary {
-    width: 320px;
-    margin-top: 20px;
-    font-size: 14px;
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
 }
 
-.summary div {
+.btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background-color: var(--accent-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+}
+
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.menu-item {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.scanner #reader {
+    max-width: 500px;
+    margin: 2rem auto;
+    border: 2px solid var(--primary-color) !important;
+}
+
+.cart {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-top: 2rem;
+}
+
+.cart-item {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 6px;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--secondary-color);
 }
 
-/* الصفحة الثانية */
-.total-label {
-    text-align: left;
+.cart-item button {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 0.3rem 0.8rem;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.cart-summary {
+    margin-top: 2rem;
     font-weight: bold;
+    font-size: 1.2rem;
 }
 
-.total-value {
-    font-weight: bold;
+footer {
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 2rem 0;
 }
 
-/* الدفع والملاحظة */
-.payment {
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-.note {
-    margin-top: 30px;
-    color: #000000;
-    font-size: 14px;
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+    }
+    nav ul {
+        margin-top: 1rem;
+    }
+    nav ul li {
+        margin: 0 0.5rem;
+    }
 }
