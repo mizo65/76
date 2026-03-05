@@ -2,91 +2,79 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>فاتورة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قهوتك - متجر القهوة الذكي</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
 </head>
 <body>
+    <header>
+        <nav>
+            <div class="logo">قهوتك</div>
+            <ul>
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#menu">المنيو</a></li>
+                <li><a href="#scanner">المسح بالباركود</a></li>
+            </ul>
+        </nav>
+    </header>
 
-<div class="page">
-
-    <!-- الهيدر -->
-    <div class="header">
-        <img src="12.jpg" class="logo" alt="logo">
-        <h1 class="invoice-title">فاتورة</h1>
-    </div>
-
-    <!-- البيانات -->
-    <div class="info">
-        <div class="info-right">
-            <p><strong>فاتورة رقم:</strong> INV2067</p>
-            <p><strong>تاريخ الإصدار:</strong> 24-12-2025</p>
-            <p><strong>تاريخ الاستحقاق:</strong> 31-12-2025</p>
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>استمتع بأفضل نكهات القهوة</h1>
+            <p>نقدم لك أجود أنواع البن المحمص بعناية فائقة.</p>
+            <a href="#menu" class="btn">اطلب الآن</a>
         </div>
+    </section>
 
-        <div class="info-left">
-            <p><strong>صادر لـ:</strong></p>
-            <p class="client">عبد الله فريد سالم السيد حجازي</p>
+    <section id="about" class="about">
+        <h2>من نحن</h2>
+        <p>نحن في "قهوتك" نؤمن بأن القهوة ليست مجرد مشروب، بل هي تجربة فريدة تبدأ من اختيار حبة البن وتنتهي بابتسامة على وجهك.</p>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2>المنيو</h2>
+        <div class="menu-items">
+            <!-- سيتم إضافة العناصر برمجياً أو يدوياً هنا -->
+            <div class="menu-item" onclick="addItemManually('12345678')">
+                <h3>إسبريسو</h3>
+                <p>قهوة مركزة وقوية.</p>
+                <span>15 ج.م</span>
+            </div>
+            <div class="menu-item" onclick="addItemManually('87654321')">
+                <h3>لاتيه</h3>
+                <p>إسبريسو مع حليب مبخر ولبن خفيف.</p>
+                <span>25 ج.م</span>
+            </div>
+            <div class="menu-item" onclick="addItemManually('11223344')">
+                <h3>كابتشينو</h3>
+                <p>مزيج متوازن من الإسبريسو والحليب والرغوة.</p>
+                <span>25 ج.م</span>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="from">
-        <p><strong>من:</strong></p>
-        <p>بيت العز للإلكترونات والأجهزة الكهربائية</p>
-        <p>العنوان: أكتوبر – الحي السادس – شارع دولسي</p>
-    </div>
+    <section id="scanner" class="scanner">
+        <h2>امسح الباركود للشراء</h2>
+        <div id="reader"></div>
+        <div id="result"></div>
+    </section>
 
-    <!-- جدول واحد مدموج -->
-    <table class="invoice-table">
-        <thead>
-            <tr>
-                <th>رقم</th>
-                <th>الوصف</th>
-                <th>الكمية</th>
-                <th>الوحدة</th>
-                <th>الخصم</th>
-                <th>الضريبة</th>
-                <th>السعر الإجمالي</th>
-            </tr>
-        </thead>
+    <section id="cart" class="cart">
+        <h2>سلة المشتريات</h2>
+        <div id="cart-items">
+            <p>السلة فارغة</p>
+        </div>
+        <div class="cart-summary">
+            <p>الإجمالي: <span id="cart-total">0</span> ج.م</p>
+            <button class="btn" onclick="checkout()">إتمام الشراء</button>
+        </div>
+    </section>
 
-        <tbody>
-            <!-- صف المنتج -->
-            <tr>
-                <td>1</td>
-                <td>ميكروويف شارب</td>
-                <td>1</td>
-                <td>1.0</td>
-                <td>0%</td>
-                <td>14%</td>
-                <td>10,005 ج.م</td>
-            </tr>
-
-            <!-- سطر الإجمالي الكلي (مدمج) -->
-            <tr>
-                <td colspan="6" class="total-label">الإجمالي الكلي</td>
-                <td class="total-value">11,405.70 ج.م</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <!-- الملخص -->
-    <div class="summary">
-        <div><span>الإجمالي الفرعي</span><span>10,005 ج.م</span></div>
-        <div><span>الخصم</span><span>0%</span></div>
-        <div><span>الضريبة</span><span>14%</span></div>
-        <div><span>تكلفة الشحن</span><span>0.00</span></div>
-    </div>
-
-    <!-- الدفع والملاحظة -->
-    <div class="payment">
-        <strong>طريقة الدفع:</strong> نقدًا
-    </div>
-
-    <div class="note">
-        * تعتبر هذه الفاتورة لاغية إذا لم تكن مختومة بختم بيت العز *
-    </div>
-
-</div>
-
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2024 قهوتك</p>
+    </footer>
+    <script src="script.js"></script>
 </body>
 </html>
